@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Interior AI - Design Assistant</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="app-container">
+
+
+    <!-- ==========================================
+         SIDEBAR
+    =========================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+
+        <!-- SIDEBAR HEADER -->
+
+        <div class="sidebar-header">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    ✦
+                </div>
+
+                <div>
+
+                    <h2>Interior AI</h2>
+
+                    <span>Design Assistant</span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="close-sidebar"
+                id="closeSidebar"
+                aria-label="Close sidebar"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <!-- NEW CHAT -->
+
+        <button
+            class="new-chat-button"
+            id="newChatButton"
+        >
+
+            <span class="new-chat-icon">＋</span>
+
+            <span>New Chat</span>
+
+        </button>
+
+
+        <!-- HISTORY -->
+
+        <div class="history-section">
+
+            <div class="history-heading">
+
+                <span>Chat History</span>
+
+                <button
+                    id="clearHistoryButton"
+                    class="clear-history-button"
+                    title="Clear all history"
+                >
+                    Clear
+                </button>
+
+            </div>
+
+
+            <div
+                class="history-list"
+                id="historyList"
+            >
+
+                <!-- History items are created by JavaScript -->
+
+            </div>
+
+
+            <div
+                class="empty-history"
+                id="emptyHistory"
+            >
+
+                <div class="empty-history-icon">
+                    ◌
+                </div>
+
+                <p>No conversations yet</p>
+
+                <span>
+                    Your chats will appear here.
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- SIDEBAR FOOTER -->
+
+        <div class="sidebar-footer">
+
+            <span>AI Interior Design Assistant</span>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    =========================================== -->
+
+    <main class="main-content">
+
+
+        <!-- TOP HEADER -->
+
+        <header class="chat-header">
+
+            <button
+                class="menu-button"
+                id="menuButton"
+                aria-label="Open sidebar"
+            >
+                ☰
+            </button>
+
+
+            <div class="header-title">
+
+                <div class="header-icon">
+                    ✦
+                </div>
+
+                <div>
+
+                    <h1>AI Interior Design Assistant</h1>
+
+                    <span>
+                        Your personal interior design companion
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="mobile-new-chat"
+                id="mobileNewChat"
+                title="New Chat"
+            >
+                ＋
+            </button>
+
+        </header>
+
+
+        <!-- ==========================================
+             CHAT AREA
+        =========================================== -->
+
+        <section
+            class="chat-area"
+            id="chatArea"
+        >
+
+
+            <!-- WELCOME SCREEN -->
+
+            <div
+                class="welcome-screen"
+                id="welcomeScreen"
+            >
+
+                <div class="welcome-icon">
+                    ✦
+                </div>
+
+                <h2>
+                    Let's design your space.
+                </h2>
+
+                <p>
+                    Tell me about your room, style,
+                    budget or design idea.
+                </p>
+
+
+                <!-- QUICK IDEAS -->
+
+                <div class="quick-ideas">
+
+
+                    <button
+                        class="quick-card"
+                        data-message="I want to design my living room."
+                    >
+
+                        <span class="quick-icon">
+                            🛋️
+                        </span>
+
+                        <strong>Living Room</strong>
+
+                        <small>
+                            Create a comfortable living space
+                        </small>
+
+                    </button>
+
+
+                    <button
+                        class="quick-card"
+                        data-message="I want ideas for designing my bedroom."
+                    >
+
+                        <span class="quick-icon">
+                            🛏️
+                        </span>
+
+                        <strong>Bedroom</strong>
+
+                        <small>
+                            Create a relaxing bedroom
+                        </small>
+
+                    </button>
+
+
+                    <button
+                        class="quick-card"
+                        data-message="I have a small space. Give me interior design ideas."
+                    >
+
+                        <span class="quick-icon">
+                            🏠
+                        </span>
+
+                        <strong>Small Space</strong>
+
+                        <small>
+                            Make a small room feel bigger
+                        </small>
+
+                    </button>
+
+
+                    <button
+                        class="quick-card"
+                        data-message="Give me budget-friendly interior design ideas."
+                    >
+
+                        <span class="quick-icon">
+                            💡
+                        </span>
+
+                        <strong>Budget Design</strong>
+
+                        <small>
+                            Stylish ideas on a budget
+                        </small>
+
+                    </button>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- MESSAGES -->
+
+            <div
+                class="messages-container"
+                id="messagesContainer"
+            >
+
+            </div>
+
+
+            <!-- TYPING INDICATOR -->
+
+            <div
+                class="typing-container"
+                id="typingContainer"
+            >
+
+                <div class="message-avatar">
+                    ✦
+                </div>
+
+                <div class="typing-bubble">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ==========================================
+             INPUT AREA
+        =========================================== -->
+
+        <div class="input-section">
+
+            <div class="input-wrapper">
+
+                <textarea
+                    id="messageInput"
+                    placeholder="Describe your room or ask a design question..."
+                    rows="1"
+                ></textarea>
+
+
+                <button
+                    id="sendButton"
+                    class="send-button"
+                    aria-label="Send message"
+                >
+
+                    <span>↑</span>
+
+                </button>
+
+            </div>
+
+
+            <div class="input-disclaimer">
+
+                AI-generated design suggestions may not
+                always be professionally accurate.
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- SIDEBAR OVERLAY FOR MOBILE -->
+
+<div
+    class="sidebar-overlay"
+    id="sidebarOverlay"
+></div>
+
+
+<script
+    src="{{ url_for('static', filename='js/script.js') }}"
+></script>
+
+</body>
+
+</html>
