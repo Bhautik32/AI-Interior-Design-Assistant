@@ -57,7 +57,7 @@ language model (LLM) accessed through
 
 ```powershell
 git clone https://github.com/Bhautik32/AI-Interior-Design-Assistant
-cd AI_INTERIOR_DESIGN_ASSISTANT
+cd AI-Interior-Design-Assistant
 ```
 
 ### 2. Create a Virtual Environment
@@ -239,7 +239,7 @@ Chat-request example:
 
 ## Author
 
-**Your Name**
+**Sarvaiya Bhautik**
 
 BCA — Artificial Intelligence and Data Analytics
 
